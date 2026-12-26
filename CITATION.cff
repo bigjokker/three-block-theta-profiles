@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite version 1.0.0 when using these results or programs, and the companion when using the 81-entry example."
+title: "Three free blocks in the spectra of flat tori"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "For three free symmetric blocks, a common profile has one, two or four sign classes. We classify the multiple profiles and recover their classes from ordinary spectra at individual metrics. A companion constructs exactly four flat six-tori from the first 81 positive eigenvalues and classifies the four closed intervals of solutions with the first 77 entries. On those intervals the sharp uniform cutoffs are 99 entries for volume and 173 for the full spectrum. Prepared with AI assistance; internal AI-assisted review only."
+keywords:
+  - "flat tori"
+  - "isospectrality"
+  - "quadratic forms"
+  - "theta series"
+  - "linear operators"
+preferred-citation:
+  type: unpublished
+  title: "Three free blocks in the spectra of flat tori"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"

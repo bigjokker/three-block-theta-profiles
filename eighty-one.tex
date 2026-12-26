@@ -1,0 +1,594 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.24in,vmargin=1.04in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Four flat six-tori from 81 eigenvalues},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Four flat six-tori from 81 eigenvalues\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.15}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathrm{Id}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Four flat six-tori from 81 eigenvalues\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Companion to \emph{Three free blocks in the spectra of flat tori}\\[2pt]
+Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+How many shapes fit a short list of notes? For one list of 81
+positive eigenvalues we find exactly four flat six-tori. Their entire
+spectra agree. Remove the last observation and the answer becomes
+four closed intervals. We classify every point of these intervals
+among arbitrary real flat metrics, and determine exactly how many
+further observations recover volume or the whole spectrum.
+\end{abstract}
+
+\section{The listening test}
+
+Use the nonnegative Laplacian on functions. Omit zero, keep
+multiplicities and divide the eigenvalues by $4\pi^2$. For a
+Euclidean lattice $L$, the Fourier basis of $\R^6/L^*$ gives the
+squared lengths of $L\setminus\{0\}$ in these units. We call $L$ the
+frequency lattice. Lifting an isometry and dualizing its linear part
+shows that the tori are isometric exactly when these lattices are.
+
+Read the array by rows. Take \emph{two copies} of each entry, including
+each repetition. Append \emph{one} copy of $1088$.
+\[
+\begin{array}{rrrrrrrrrr}
+333&363&495&525&533&540&544&548&552&628\\
+628&637&755&763&771&784&829&837&840&840\\
+840&844&848&851&852&867&887&895&901&903\\
+928&936&940&948&977&983&993&999&1056&1056
+\end{array}
+\]
+In particular $840$ occurs six times. No further multiplicity at
+$1088$ is specified.
+
+\begin{thm}\label{main}
+Among flat six-tori, exactly four isometry classes have this list.
+They are isospectral. With only the first 77 entries, the solutions
+form four disjoint closed intervals of classes. All have entries
+78--80 equal to $1056$. Only the four midpoints have isospectral
+partners. Every frequency lattice here has just the orthogonal
+automorphisms $\pm I$.
+\end{thm}
+
+On this set the first 99 entries determine the volume and the
+first 173 determine the entire spectrum. Both counts are sharp.
+The bounds concern this particular input and dimension.
+\pg
+\section{Where the four tori come from}\label{models}
+
+Give $\R^6$ the inner product with Gram matrix
+\[
+ P=
+ \begin{pmatrix}163&-2\\-2&124\end{pmatrix}
+ \oplus\begin{pmatrix}151&75\\75&108\end{pmatrix}
+ \oplus\begin{pmatrix}49&1\\1&101\end{pmatrix}.
+\]
+We take the row lattices $L_{cd}$ of the following four matrices in
+this common space, with $c=0,2$ and $d=1,3$ independently.
+\[
+ \begin{pmatrix}
+ 1&0&1&0&1&0\\
+ 0&1&0&1&c&d\\
+ 0&0&2&0&2&2\\
+ 0&0&0&2&2&0\\
+ 0&0&0&0&4&0\\
+ 0&0&0&0&0&4
+ \end{pmatrix}.
+\]
+Each has determinant 64 and contains $4\Z^6$. Indeed, membership
+of $(x,y,z,t,u,v)$ is exactly
+\[
+  z\equiv x,\quad t\equiv y\pmod2,\qquad
+  u\equiv z+t+(c-1)y,\quad v\equiv dy+z-x\pmod4.
+\]
+
+\op{All lengths at once} Let the eight signs act by changing the
+sign of each entire coordinate pair independently. For a residue
+$r$ modulo four put
+\[
+  M_{cd}(r)=\sum_{\epsilon\in\{\pm1\}^3}
+               {\bf1}_{L_{cd}}(\epsilon r).
+\]
+These tables agree. All three pairs must share the same parities
+$(a,b)$, or every entry at this point is zero. Subtract the two
+sides of each mod-four equation, halve and reduce modulo two.
+The last block sign changes these two errors by $(a,b)$ and the
+first by $(b,a+b)$. When $(a,b)\ne(0,0)$ these two changes
+form a binary basis, so exactly two of the eight signs satisfy
+both equations. When $(a,b)=(0,0)$ the equations themselves
+are independent of $c,d$. Each table has 3,888 zeros, 192 twos
+and 16 eights, as one can check with \texttt{sign\_profile} in
+\texttt{quartet.py}. Every sign is orthogonal
+for $P$. On any shell of $\Z^6$ the sum of $M_{cd}$ is therefore eight
+times the number of points of $L_{cd}$ on it. This proves equality
+of all lengths with their multiplicities. The proof continues to
+work if one changes the three binary forms independently.
+
+\op{Why this example} The main paper classifies coincidences with
+three independently variable blocks. Here we use one fixed choice
+of their entries. Even a lattice with no given blocks must be allowed
+as a competitor. The rest of the proof does not invoke that classification.
+
+\pg
+\section{A finite check of the models}\label{exists}
+
+Write $H_0=1088$. The estimate $P[w]\ge33\,w^tw$ follows immediately
+from $2|xy|\le x^2+y^2$ in each summand. It suffices to list the
+integer vectors of Euclidean square at most 32. Keep one of each
+opposite pair, test the congruences in Section~\ref{models} and retain
+those with $0<P[w]\le H_0$. For each lattice this gives the displayed
+array, together with four pairs at $H_0$.
+
+Each of the six lengths in the middle column of the next table
+occurs just once up to sign. Use the vectors at these lengths in
+order as $v_1,\ldots,v_6$. For $j>1$ choose the sign making
+$\langle v_1,v_j\rangle$ positive. The table gives all five numbers
+$2\langle v_1,v_j\rangle$, $j=2,\ldots,6$.
+\[
+\begin{array}{cll}
+\toprule
+(c,d)&\text{Squared lengths}&\text{Doubled products}\\
+\midrule
+(0,3)&333,363,495,525,540,548&144,284,230,110,14\\
+(0,1)&333,363,495,533,544,552&148,288,238,106,18\\
+(2,1)&333,363,495,525,540,548&152,276,230,22,118\\
+(2,3)&333,363,495,533,544,552&156,280,238,26,114\\
+\bottomrule
+\end{array}
+\]
+The absolute determinant of these six vectors in the ambient
+coordinates is 64 in all four cases, so they are bases. For instance
+at $(0,3)$ we can take the rows
+\[
+ \begin{pmatrix}
+ 0&1&0&1&0&-1\\
+ 1&0&1&0&1&0\\
+ -1&0&-1&2&1&0\\
+ 0&1&0&-1&2&-1\\
+ 1&1&-1&1&-1&1\\
+ 1&-1&-1&1&1&-1
+ \end{pmatrix}.
+\]
+Since the two shortest pairs are unique, the first number of each
+product list is invariant. It distinguishes the four classes. Any
+automorphism preserves the six indicated pairs and has to choose
+the same sign on all six because the five products are nonzero.
+This gives the automorphisms at the four midpoints.
+
+Call these lattices $A,B,C,D$ in table order. Define $A(s)$ and
+its analogues in the indicated bases by adding $s/2$ to both Gram
+entries $(5,6)$ and $(6,5)$. Thus $Q_s[x]=Q_0[x]+s x_5x_6$.
+We will obtain exactly $-32\le s\le32$ from the first 77 entries.
+\pg
+\section{Building a basis without assuming one}\label{basis}
+
+Keep just the first 77 observations. These give a multiset $S$ of
+38 squared lengths of opposite pairs $\{v,-v\}$ strictly below
+$H=1056$ and at least one pair at $H$. We first use only the exact
+list below $H$. Work in an unknown lattice $L$ of rank six. Suppose we have so
+far chosen $k$ independent vectors in $L$, with Gram matrix $G$.
+They generate a subgroup $M$ which might still have finite index
+in $L\cap\Span_\R M$.
+
+\op{Subtraction} Enumerate the opposite pairs in $M$ strictly below
+$H$. Subtract their squared lengths from $S$, with multiplicities.
+An excess rules out the choice. Write $S'$ for the unused list and
+$q$ for its least entry, putting $q=H$ if it is empty. For $q<H$,
+take $v$ to be a shortest vector of $L$ outside $M$. Then $Q[v]=q$,
+where $Q[x]=\langle x,x\rangle$. A priori this vector might be in
+the real span of $M$.
+
+\begin{lemma}\label{rounding}
+If $\tr G<4q$, then $L\cap\Span_\R M=M$.
+\end{lemma}
+\begin{proof}
+For any $x$ in this intersection, round each coefficient of $x$ in
+the given basis of $M$ independently to a bounding integer, with
+probabilities chosen so the mean coefficient is unchanged. The
+resulting element $m\in M$ has
+\[
+ \mathbb E\,Q[x-m]\le \tfrac14\tr G
+\]
+by zero mean, independence and the variance bound $1/4$ for each
+coefficient. At least one choice costs strictly less than $q$. Every
+lattice vector that short is in $M$ by subtraction. Hence $x\in M$.
+\end{proof}
+
+\op{Termination} At rank six this test succeeds for every choice
+that passes subtraction. If any pair remains unused the choice is
+therefore impossible. Otherwise the basis accounts for all of $L$.
+Section~\ref{lengths} checks the occurrence of $H$
+on the resulting intervals.
+
+At lower rank in this calculation $q<H$ always holds. We try all
+possible doubled products with $v$ next. The calculation will check each resulting
+matrix for possible dependence before using the next basis vector.
+Dependence would give a singular matrix in the box, excluded by
+the corner test of Lemma~\ref{box}.
+
+\pg
+\section{One unknown product at a time}\label{step}
+
+Let $t_i=2\langle v_i,v\rangle$ for $1\le i\le k$. For every
+nonzero $x=\sum x_i v_i\in M$, both $v+x$ and $v-x$ remain outside
+$M$, in different opposite pairs. Thus
+\[
+ q+Q[x]\ \pm\ \sum_i x_i t_i
+ \tag{1}\label{both}
+\]
+are at least $q$. Whenever either is below $H$ it must be in $S'$.
+If they coincide below $H$ we require two copies. Testing each
+$x$ separately is a necessary test. We recompute all multiplicities
+before accepting a completed row.
+
+\op{A finite choice or an interval} Suppose $t_1,\ldots,t_{j-1}$
+are fixed or range over intervals. Use old pairs below $H$ whose last nonzero
+coefficient is $x_j>0$. Omit a pair from this step when $x_i\ne0$
+for some earlier $t_i$ still free in the incoming row. The retained
+pairs with $x_j=1$ include $v_j$. Over these compute
+\[
+ C=\min_x\left(q+Q[x]+\sum_{i<j}x_i t_i\right),\qquad
+ D=\min_x\left(q+Q[x]-\sum_{i<j}x_i t_i\right).
+\]
+The two minima in (1) on this set are $C+t_j$ and $D-t_j$.
+If either is strictly below $H$ then
+\[
+ t_j\in\{\lambda-C,\ D-\lambda:\ \lambda\in S'\}.
+\]
+Otherwise we must retain the whole closed interval
+\[
+                        H-C\le t_j\le D-H.                \tag{2}
+\]
+A point interval enters the finite list. Section~\ref{continuous}
+treats every interval of positive width. In particular this
+argument does not assume integral products.
+
+For each finite choice, apply (1) to all retained pairs at this step,
+including $x_j>1$. By changing $v$ to $-v$ we can restrict the
+first nonzero $t_i$ to be positive when the previous slots are
+fixed at zero. A completed row appends these
+$t_i$ and the diagonal $2q$ to the lower triangle of $2G$.
+This search permits real products. The tests omitted when a slot
+is free can enlarge the candidate set, but they cannot discard a
+solution. After a row is complete we will know the entire list
+below $H$ throughout each retained region.
+\pg
+\section{Checking an entire rectangle}\label{continuous}
+
+If (2) has positive width, keep that coordinate free on the closed
+interval. Continue with its full product with all earlier intervals.
+For these earlier parameters in the old Gram matrix the lengths
+used in (1) are constant. This follows inductively from the check
+below. Thus the bounds in (2) are fixed numbers. We do not
+intersect this box with any further conditions at this slot.
+
+\begin{lemma}\label{box}
+Suppose a symmetric matrix varies affinely on a closed box.
+At each corner suppose it is positive definite and gives the same
+list of pairs below $H$, each labelled by its integer coefficient
+vector up to sign and its squared length. Then these assertions
+hold throughout the box.
+\end{lemma}
+\begin{proof}
+Every matrix is a convex combination of corner matrices. For
+each fixed coefficient vector its squared length is the same
+combination of the corner values. A vector in the list retains
+its length. A vector absent at all corners retains length at least
+$H$. Positive definiteness follows by the same argument.
+\end{proof}
+
+\op{The calculation} For every completed row, including a single
+point, test all corners. Check positive definiteness by completing
+squares in order. All pivots here are strictly positive. In particular
+no dependent choice of the incoming vector has been overlooked.
+Compare the labelled lists at the corners before doing subtraction,
+including for boxes that subtraction will reject. They agree in
+every case. Without the labels, agreement of the sorted lists
+alone would not justify interpolation.
+
+\op{Reproducing the lists} Write the completed squares as
+\[
+       \sum_i d_i\left(x_i+\sum_{j>i}a_{ji}x_j\right)^2
+       \quad (d_i>0).
+\]
+Visit the indices in decreasing order. With remaining budget $R$,
+centre $h=-\sum_{j>i}a_{ji}x_j$ and
+$b=\lfloor\sqrt{R/d_i}\rfloor+1$, try the integers from
+$\lfloor h\rfloor-b$ to $\lfloor h\rfloor+b$. Recurse only with
+positive budget left. Keep the last nonzero coefficient positive.
+All pivots, centres and comparisons at corners are rational.
+\pg
+\section{The four intervals}\label{run}
+
+Count occurrences in the recursion without identifying isometric
+matrices. Each completed row defines one box, possibly a point.
+The next two rows of the table specify how many of these have
+one or two free parameters. There are none of higher dimension.
+\[
+\begin{array}{lrrrrrrr}
+\toprule
+ \text{Rank}&0&1&2&3&4&5&6\\
+\midrule
+ \text{Completed rows}&0&1&6&10&20&29&49\\
+ \text{Segments}&0&0&0&0&0&2&34\\
+ \text{Rectangles}&0&0&0&0&0&0&6\\
+ \text{Excess at subtraction}&0&0&0&1&4&8&26\\
+ \text{Reached, including root}&1&1&6&9&16&21&23\\
+ \text{Full rank with unused entries}&0&0&0&0&0&0&19\\
+\bottomrule
+\end{array}
+\]
+
+As a check, the first squared length is 333. On adjoining the
+vector of squared length 363, the two translates have sum
+$2(333+363)=1392$. Each is at least 363, so both are below 1056.
+The eligible smaller entries are $525,540,544,548,552,637$, with
+complements $867,852,848,844,840,755$. This gives the six choices
+$171,156,152,148,144,59$ for the first doubled product.
+
+The 23 full-rank survivors of subtraction have $\tr G\le2820$
+and $q\ge829$. Thus $\tr G/4\le705<q$ throughout. By
+Lemma~\ref{rounding} the 14 segments and five rectangles with
+unused lengths are impossible. The four remaining boxes are
+segments. Their sole free entry $2G_{56}$ has the following ranges.
+The middle column identifies the doubled product $2G_{12}$.
+\[
+\begin{array}{ccc}
+ A&144&[-32,32]\\
+ B&148&[-40,24]\\
+ C&152&[-32,32]\\
+ D&156&[-40,24]
+\end{array}
+\]
+At the midpoint of each segment the entire matrix agrees with
+the basis calculation in Section~\ref{exists}. This identifies the
+parameter as $s$ there, centred at zero. The same six pairs are
+unique throughout each interval by Lemma~\ref{box}. Their five
+nonzero products with the first vector are unchanged. Hence
+each lattice has automorphism group $\{\pm I\}$, and an isometry
+would have to match the ordered bases up to simultaneous sign.
+So all the indicated classes are distinct, including the endpoints.
+\pg
+\section{A short formula for all four lists}\label{lengths}
+
+For each interval we now give the complete list of opposite pairs
+through squared length $1281$ at \emph{every} $s$. This is enough
+to identify all further coincidences. Each expression in the lists
+counts once, even if it ties another. Discard values above 1281.
+
+\op{Common terms} All four lists have 77 constant terms in
+common. Take the initial 38 entries of the array in Section~1 once
+each, before doubling, and append these 39 numbers.
+\[
+\begin{array}{rrrrrrrrrr}
+1056&1056&1088&1088&1093&1095&1100&1100&1101&1104\\
+1104&1108&1109&1112&1116&1125&1128&1128&1128&1128\\
+1147&1169&1171&1177&1185&1193&1196&1196&1197&1212\\
+1212&1228&1236&1237&1240&1243&1248&1259&1279
+\end{array}
+\]
+Five further terms are common at the same parameter.
+\[
+       1088-s,\quad1088+s,\quad1103+s,\quad1104-s,\quad1141-s.
+\]
+
+\op{Remaining terms} Use the following four small multisets.
+\begin{align*}
+ U&=(1251-s,\ 1259,\ 1267,\ 1275-s),\\
+ V&=(1251,\ 1259-s,\ 1267-s,\ 1275),\\
+ X&=(1281,\ 1297+s),\\
+ Y&=(1281+s).
+\end{align*}
+The extra terms to append are given by
+\[
+\begin{array}{c|cccc}
+& A & B & C & D\\
+\hline
+\text{First group}& U& V& V& U\\
+\text{Second group}& X& X& Y& Y
+\end{array}
+\]
+
+\op{Verification} Apply the enumeration of Section~\ref{continuous}
+with strict bound 1282 at the two integral endpoints of each
+interval. Form the union by coefficient vector up to sign. For
+each vector $x$ write down $(Q_0[x],x_5x_6)$. These are the
+constant and linear coefficients of its squared length. The resulting
+multisets are exactly those above. Every vector omitted has both
+endpoint values above 1281 and hence stays above 1281. Conversely
+each listed term is realized whenever it is within the bound.
+This calculation needs eight small enumerations.
+\pg
+\section{Recovering the parameter and the volume}\label{volume}
+
+Each line now contributes two entries to the positive spectrum.
+The initial 38 constant pairs are followed by at least two pairs
+at 1056. This supplies the required 77th observation and forces
+entries 78--80 as well. Among the terms left over the least is
+\[
+                      E=1088-|s|.
+\]
+In particular $E=1056$ is possible at the two ends, where a third
+pair ties the two constant pairs. We have proved the following
+complete count given the first 77 observations and entry 81.
+\[
+\begin{array}{ccl}
+\toprule
+ E & \text{Classes} & \text{Parameters on each interval}\\
+\midrule
+1088 & 4\ \text{with one spectrum} & 0\\
+1056\le E<1088 & 8\ \text{with distinct spectra} & \pm(1088-E)\\
+\text{otherwise} & 0 & \text{none}\\
+\bottomrule
+\end{array}
+\]
+The distinction in the second row is proved in the next section.
+At 1088 the four solutions have identical spectra by
+Section~\ref{models}. Thus 81 observations suffice for our original
+list, while 80 still allow continuously many solutions.
+
+\op{The sign} Put $t=|s|>0$. Compare any interval at $-t$ with
+any interval at $t$. Cancel the 77 constants and the two terms
+$1088\pm t$. The least remaining term on the negative side is
+$1103-t$. Every term left on the positive side is larger, including
+$1104-t$. At most 47 constant pairs and the two moving pairs
+can precede this difference or tie it in the common part.
+Thus the spectra differ by positive entry $2\cdot49+1=99$.
+At $t=1$ all 49 pairs precede it, giving equality through 98.
+
+\op{Volume} For all four frequency lattices the ordinary Gram
+determinant is
+\[
+   4\,375\,283\,518\,144\,512
+      -471\,272\,739\,840s-4\,989\,035\,520s^2.
+\]
+Only two entries vary, so evaluation at $-32,0,32$ verifies the
+formula. Its derivative is strictly negative on the whole interval.
+The torus volume is the reciprocal square root of this determinant.
+Consequently the first 99 entries always determine the volume
+here, and 98 do not suffice in general.
+\pg
+\section{When every remaining note is determined}\label{sharp}
+
+\begin{prop}
+Among the solutions with the specified 77 entries, equality of the
+first 173 entries implies equality of the entire spectra. For every
+$0<t\le32$ some two solutions with 81st entry $1088-t$ first
+differ at entry 173.
+\end{prop}
+
+\begin{proof}
+Section~\ref{volume} recovers $s$. At zero all four spectra agree.
+For a fixed nonzero $s$ cancel the 82 common terms. We show
+that the four choices of the two extra groups give different
+multisets through 1281, retaining ties.
+
+If $s>0$, the presence of $1251-s$ detects $U$, and $1281$
+distinguishes $X$ from $Y$ once the first group is removed.
+If $s=-t<0$, the least term from $U$ is strictly above $1251$,
+whereas $V$ includes $1251$. Only $1281-t$ in $Y$ could also
+equal $1251$. Thus for $t\ne30$ the first group is determined,
+and then $1281-t$ distinguishes $Y$ from $X$.
+
+At $t=30$ the multiplicity of $1251$ leaves just the ambiguity
+between $U,Y$ and $V,X$. The former has $1259$ and the latter
+does not. This settles every tie.
+
+There are at most five extra pairs through 1281. Indeed the only
+way $X$ could supply two pairs is $s\le-16$. Then $1275-s$ in
+$U$ and $1267-s$ in $V$ exceed 1281. Thus each truncated list
+has at most 87 pairs. A difference appears by the first entry
+of the 87th pair, even if one list runs out first.
+
+Finally compare $A(t)$ and $D(t)$. The 82 common terms and
+the four terms of $U$ are strictly below 1281. The next term
+of $A(t)$ is $1281$ and that of $D(t)$ exceeds it. This proves
+sharpness.
+\end{proof}
+
+Any isospectral partner must start with the same 77 observations
+and so is already on our list. This completes Theorem~\ref{main}.
+The sharp uniform bound of 173 and the bound of 81 for the
+midpoint spectrum answer different questions.
+\pg
+\section{Reproducing the proof}\label{replay}
+
+Use Python 3.11 or later with the standard library. In the directory
+of this note run
+\begin{verbatim}
+python -I -B intervals.py
+python -I -B distinguish.py
+python -I -B recover.py
+python -I -B quartet.py
+\end{verbatim}
+
+\op{Shorter input} The first program reads only the first 39
+numbers of \texttt{prefix.txt}, taking the last of these once. It
+implements Sections~\ref{basis}--\ref{run}. The second program
+uses those intervals to verify the table of Section~\ref{lengths},
+the volume formula and the sharpness witnesses. As an additional
+check, moving to $s=33$ or $-33$ in any of the four Gram families
+still gives our first 76 entries, followed by $1055$.
+
+For a separate check of the comparisons, take the eight lists at
+$\pm t$, $0<t\le32$. Insert every crossing of their distinct affine
+terms, including the constant cutoff 1281. Along with 0 and 32
+this gives 35 breakpoints. Check each positive breakpoint and
+one midpoint in each open gap. Order, multiplicity and cutoff
+membership cannot change within a gap. The program checks
+$68\cdot28=1904$ comparisons in rational arithmetic.
+
+\op{Longer input} The third program instead uses the 40 pairs
+strictly below 1088. There are 39 nodes including the root after
+subtraction, and ten additional intervals of positive width, all
+at the last product. Each interval is $[-8,8]$. Eight fail by
+excess. The other two have trace 2820 and lack 829. This leaves
+four matrices. The fourth program enumerates in the original
+ambient coordinates and identifies their four bases. All programs
+accept \texttt{--json} for the calculation records. The verification
+guide explains the shared code and the comparisons.
+
+\op{Provenance} The congruences are an instance of the three-plane
+construction of the accompanying article. This note needs no
+classification theorem. Research, programming, writing and internal
+checks used AI assistance, and there is no independent human referee
+report. The source guide describes the contributions.
+No optimality is claimed across different spectra or dimensions.
+\end{document}

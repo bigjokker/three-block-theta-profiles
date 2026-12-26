@@ -1,0 +1,1607 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.24in,vmargin=1.04in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Three free blocks in the spectra of flat tori},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Three free blocks\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.245}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathrm{Id}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\opref}{\operatorname{Ref}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\sgn}{\{\pm1\}^3}
+\newcommand{\core}[1]{\mathrm{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Three free blocks in the spectra of flat tori\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+Split Euclidean space into three summands. On each summand let the
+positive quadratic form vary freely. How many lattices can have
+the same list of squared lengths throughout this variation, up to
+the signs of the three blocks? The answer is one, two or four.
+We classify every coincidence. After choices of bases there are
+18 small models, each allowing a further factor defined modulo two.
+The only quartet starts with three planes. One pair requires
+congruences modulo eight. We transfer the classification to ordinary
+spectra for an explicit choice of three real coefficients, and also
+give integral metrics for which a finite list suffices against
+arbitrary real competitors. For one quartet in dimension six a
+companion proves that exactly 81 positive entries are needed.
+\end{abstract}
+
+\section{Hearing three blocks}\label{start}
+
+Take three pairs of coordinates $(x,y),(z,t),(u,v)$ in $\Z^6$.
+For $c\in\{0,2\}$ and $d\in\{1,3\}$ use the conditions
+\begin{align}
+ z&\equiv x,\quad t\equiv y\pmod2,\notag\\
+ u&\equiv z+t+(c-1)y,\quad v\equiv dy+z-x\pmod4. \label{opening}
+\end{align}
+All four lattices have index 64. Their squared lengths with
+multiplicities agree for \emph{every} sum of three positive binary
+forms on the indicated pairs. This gives nine independent real metric
+parameters including scale. They are different sign classes,
+though special metrics can make them isometric
+(Section~\ref{test}). Section~\ref{example} gives a short check. The question of completeness is harder. Could
+a fifth lattice have the same spectrum throughout? What if one
+pair of coordinates is replaced by a space of dimension 100?
+
+Our answer applies in arbitrary dimensions. The input is a
+simultaneous identity in all entries of the three blocks, including
+their mixed entries. The proof separates two problems. The first
+concerns linear maps over the two-element field. The second asks
+when an integral lattice can retain information one level beyond
+reduction modulo four.
+
+\pg
+\section{Objects and equivalences}\label{objects}
+
+Let $V=V_1\oplus V_2\oplus V_3$ be a real vector space, with
+$d_i=\dim V_i>0$ and $n=d_1+d_2+d_3$. A block metric $G$ is
+the orthogonal sum of arbitrary positive definite real symmetric
+forms $G_i$ on $V_i$. For a full lattice $L$ write
+\[
+ G[x]=\sum_i x_i^tG_i x_i,\qquad
+ \Theta_{L,G}(t)=\sum_{x\in L}\exp(-\pi tG[x]),\quad t>0.
+\]
+Here $x_i$ denotes the entire component in block $i$.
+The frequency lattice $L$ describes the torus with period lattice
+its metric dual. Its Laplace spectrum on functions is the multiset
+of $4\pi^2 G[x]$, by Fourier expansion. We work with the squared
+lengths themselves. For background see~\cite{NRR}.
+
+\op{The input} First take the projection $P_i$ of $L$ onto $V_i$
+to be a lattice. This amounts to a rational splitting for $L$.
+Any multiple profile has this property by Section~\ref{example}.
+Thus $P=\bigoplus_i P_i$ contains $L$ with finite index. Put
+$N_i=L\cap V_i$. The \emph{period} of this placement is the least
+positive integer $r$ with $rP\subset L$. It is the least common
+multiple of the exponents of $P_i/N_i$.
+
+\op{Two different counts} A \emph{profile} is the function of
+all block metrics giving the length multiset. Within one profile
+we count lattices modulo the independent block signs
+$\Gamma=\sgn$. A single such sign works for every metric. Conversely
+any linear map preserving all block forms is such a sign, by testing
+each coordinate square and each mixed term.
+
+In classifying the profiles themselves we may choose bases of
+the three projected lattices and permute the blocks. That acts
+\emph{simultaneously} on all members and on the metric parameters.
+We will call these equivalence classes of profiles \emph{types}.
+With labels kept, only the three basis changes are allowed.
+We call a profile \emph{multiple} when at least two sign classes
+occur in it.
+
+\op{Ordinary spectra} At one fixed metric the usual equivalence is
+by arbitrary lattice isometry. Sections~\ref{generic}--\ref{concrete}
+will specify when that problem has exactly the answer given by
+the profile, even for competitors supplied without a splitting.
+
+\pg
+\section{Results and proof plan}\label{theorems}
+
+\begin{thm}[Classification]\label{class}
+A profile has one, two or four sign classes. In a multiple profile
+the period is four or eight. Every multiple type is obtained from
+one of the 18 models in Table~\ref{small} by adjoining a binary
+factor as in Section~\ref{binary}. The model and the multiplicities
+of the eight possible binary summands are unique up to simultaneous
+permutation of block labels. Every model gives a pair except
+$\core B$, which gives a quartet. In particular, with three planes
+there are exactly six types of pairs and one of quartets.
+\end{thm}
+
+The splitting here is of the subgroup in the projected coordinates.
+A metric may have arbitrary cross terms between the two parts
+\emph{within} each block. The result does not force a Riemannian
+product.
+
+\begin{thm}[Placements]\label{place}
+In each multiple profile the members can be signed to have a
+common subgroup of index two in each. With one member fixed,
+the numbers of such choices in rows $\core A$ through $\core F$
+are respectively $4,3,3,3,2,2$. Duality interchanges rows
+$\core C$ and $\core D$ and acts within the other rows.
+\end{thm}
+
+\begin{thm}[Individual metrics]\label{individual}
+Every multiple type has a metric whose ordinary spectrum gives
+exactly its two or four classes among all real lattices of the
+same rank. One can use the same prescription with three rationally
+independent numbers in every rank. One can also use an integral
+Gram matrix with a computable finite list of lengths giving the
+same conclusion. In these examples the only orthogonal lattice
+automorphisms are $\pm I$.
+\end{thm}
+
+Sections~\ref{unstable}--\ref{period} give the period bound, including
+the stable case of Lemma~\ref{stablebound}. We then resolve period eight.
+For period four, binary linear algebra bounds the dimensions that
+can matter. The lift of a binary flag then gives the integral
+classification. The proofs of these theorems use no census.
+The programs at the end give direct checks and examples.
+
+As a point of comparison, triples of isospectral flat six-tori
+occur in~\cite{MRR} and eight examples in~\cite{flat}. Our upper
+bound concerns an identity with three free blocks. It imposes
+no such bound on an arbitrary single spectrum.
+
+\pg
+\section{From lengths to signs}\label{example}
+
+Write $F(x)$ for the block diagonal part of $xx^t$. Two points
+have the same $F$ exactly when they differ by a block sign.
+Consequently the following three tests for lattices $L,L'$ agree.
+\begin{enumerate}
+\item Their squared lengths agree with multiplicity for all
+block metrics.
+\item They have the same multiset of $F(x)$.
+\item On every sign orbit their numbers of points agree.
+\end{enumerate}
+Indeed $G[x]=\tr(GF(x))$. Avoiding countably many proper
+hyperplanes separates every two distinct labels in the two lists.
+Equivalently,
+\begin{equation}
+        \sum_{\gamma\in\Gamma}{\bf1}_L(\gamma x)
+       =\sum_{\gamma\in\Gamma}{\bf1}_{L'}(\gamma x)
+       \quad\text{for every }x.                         \label{balance}
+\end{equation}
+The stabilizer factors match, even with zero components.
+In particular all $P_i$ and $N_i$ are common.
+
+\op{The four examples} In~\eqref{opening} all three blocks have
+the same low bits $(a,b)=(x,y)\bmod2$. The two congruences modulo
+four, once correct modulo two, have a two-bit discrepancy, obtained
+by subtracting and dividing by two. The last block sign changes
+this discrepancy by $(a,b)$, and the first by $(b,a+b)$.
+For nonzero $(a,b)$ these form a basis over $\F$. The number of signs
+giving zero discrepancy is therefore independent of $c,d$.
+At $(0,0)$ the equations themselves are independent of $c,d$.
+This proves~\eqref{balance}. No two of the four lattices are related
+by one fixed sign. Such a sign changes the discrepancy by zero
+or by an invertible map of $(a,b)$, whereas changing the parameters
+gives a nonzero map of rank one.
+
+\op{Why the projections are lattices} In any multiple profile,
+take two different sign classes $L,L'$. By~\eqref{balance},
+$L'$ is covered by $L'\cap\gamma L$ for the four signs modulo
+global negation. We can discard intersections of rank below $n$.
+Indeed the rest are periodic on $L'$ with a common finite-index
+period, and a whole coset cannot be covered by finitely many
+lower-rank subgroups, by counting points in large balls.
+At least three different images remain. Otherwise $L'$ lies
+in one of them, since two proper subgroups cannot cover a
+group. The covolumes agree by counting in balls, so this would
+give equality.
+
+Those three images span the same rational space as $L'$.
+Their relative signs exhaust the group modulo negation,
+so all signs preserve the rational span of $L$. The block projections, being half the
+differences from single flips, preserve that span as well.
+Clearing denominators on a basis gives $m P_i\subset N_i$
+for some $m>0$. In particular all $P_i$ are discrete. The orbit of
+$L$ itself has size four, since it has at least three elements.
+\pg
+\section{Two source blocks and a target}\label{projection}
+
+Project to blocks one and two, with block three as target. Write
+$D\subset P_1\oplus P_2$ for the image, $s(x,z)=(-x,z)$ for
+one source sign and $G_0=P_3/N_3$. The lattice is the inverse
+image of the graph of a surjection
+\[
+             t:D\longrightarrow G_0 .
+\]
+We call $t(y)$ the tag at $y$. A source projection is
+\emph{stable} if $sD=D$.
+
+\op{Aligning projections} By~\eqref{balance}, $D\cup sD$ is
+common. Thus each source projection is contained in $D$ or $sD$
+by the two-subgroup argument. The indices are equal since the
+total index is $[P_1\oplus P_2:D]\,|G_0|$. After a sign we
+can use the same $D$ for every member.
+
+Write $D_0=D\cap sD$. At any $y$ in $D$ the available target
+tags up to sign are $[t(y)]=\{t(y),-t(y)\}$, together with
+$[t(sy)]$ if $y\in D_0$. In particular for a second member $t'$
+we have $t'(y)=\pm t(y)$ off $D_0$. On $D_0$ the two unordered
+pairs of sign classes agree, counting a repeat when both agree.
+This follows directly by summing indicators of the target cosets,
+including both signs for each coset equal to its negative.
+
+\begin{lemma}\label{three}
+If an abelian group is a union of three proper subgroups then
+each has index two. Their pairwise intersections are the same
+subgroup of index four.
+\end{lemma}
+\begin{proof}
+None can be omitted. Add an element belonging only to the third
+group to an element of the intersection of the first two. The
+sum belongs to the third, proving that the intersection is common.
+Modulo it the three groups meet pairwise at zero. Adding any
+fixed nonzero element in the first to all nonzero elements of
+the second gives elements of the third. Differences lie in the
+second and the third, so the second has just one nonzero element.
+The same holds for all three.
+\end{proof}
+
+\pg
+\section{An unstable projection allows at most a pair}\label{unstable}
+
+Assume $D_0\ne D$ and compare a member with a second sign
+class. Only the target sign matters once $D$ has been aligned.
+Then
+\[
+       D=D_0\ \cup\ \ker(t'-t)\ \cup\ \ker(t'+t)
+\]
+is a union of three proper subgroups. By Lemma~\ref{three}
+there are independent binary characters $f,g$ on $D$ and
+nonzero points $a,b\in G_0[2]$ such that
+\begin{equation}\label{tags}
+ t'-t=af,\qquad t'+t=bg,\qquad 2t=af+bg,
+ \qquad D_0=\ker c,\quad c=f+g.
+\end{equation}
+In particular $4G_0=0$. Put $r_0=a+b$.
+
+\op{Independent $a,b$} The common kernel of $f,g$ is $\ker(2t)$.
+Of the three nonzero characters on that quotient the character
+$c$ is fixed by $D_0$. The other two are $f,g$ in some order.
+The map $2t$ determines the two coefficients for that order.
+Interchanging them replaces $t'$ by $-t'$. Thus there is only
+one further sign class.
+
+\op{Equal $a,b$} Here $2t=ac$ fixes $a$, and the tags on $D_0$
+are killed by two. For $y\in D_0$ with $f(y)=1$ the new tag
+$t(y)+a$ must be $t(sy)$. As this half of $D_0$ generates it,
+\[
+                   t(sy)-t(y)=af(y)\quad(y\in D_0).
+\]
+This determines the restriction of $f$ to $D_0$, hence determines
+$f$ on $D$ up to adding $c$. Again this gives exactly one more
+class. The two cases are distinguished by the rank of $2t$.
+
+\op{Pure source vectors} If $y$ is supported on a single source
+block, then $y\in D_0$ and $sy=\pm y$. Thus $t'(y)=\pm t(y)$.
+On $D_0$ we have $f=g$, so $f(y)=1$ would contradict both
+possibilities by~\eqref{tags}. Hence $f,g$ and $2t$ vanish on
+each of the pure source subgroups of $D$.
+
+\pg
+\section{When every projection is stable}\label{stable}
+
+\begin{lemma}\label{stablebound}
+If a multiple profile has all three two-block projections stable,
+then $4P\subset L$.
+\end{lemma}
+\begin{proof}
+In $A=P/L$ write $B_i$ for the image of $P_i$, a copy of
+$P_i/N_i$. Modulo $N=\bigoplus N_i$, the lattice $L$ is the
+kernel of addition on the \emph{external} sum of these groups.
+Set $S=B_1\cap B_2\cap B_3$ in $A$. For distinct $i,j,k$ the
+projection onto $i,j$ contains $(2x_i,0)$ for every $x_i\in P_i$,
+by adding two pairs differing in sign on $j$. Lifting shows that
+$2B_i\subset B_k$. Hence $2B_i\subset S$ for all $i$.
+
+Take a second sign class $L'$. Both lattices contain $N$ and
+neither has a nonzero pure element modulo $N$. With the third
+component zero the pairs on $i,j$ in $L/N$ are $(z,-z)$ for
+$z\in B_i\cap B_j$. In $L'/N$ they are $(z,-\epsilon_{ij}z)$
+for a fixed sign (either sign if $z=-z$ on $B_i\cap B_j$). Indeed by~\eqref{balance} every $z$ occurs
+and the subgroup lies in the union of two signed graphs, hence
+in one graph.
+
+If $\epsilon_{12}\epsilon_{23}\epsilon_{31}=-1$, start with $z\in S$.
+Add the pairs on $12,23,31$ starting respectively at $z$,
+$\epsilon_{12}z$ and $\epsilon_{12}\epsilon_{23}z$. The sum
+$(2z,0,0)$ must vanish.
+
+Otherwise sign $L'$ to align all pairs. Its image now contains
+$(s,t,-s-t)$ for all $s,t\in S$. Choose $x\in L'/N$ with
+$h=x_1+x_2+x_3\ne0$ in $A$, possible since the two groups differ
+and have equal orders. A sign change puts $x$ in $L/N$, so $h$
+equals one of the $y_i=2x_i$. Translating by those triples
+leaves $h$ fixed. For every $u,v\in H=2S$ we get
+\[
+        h\in\{y_1+u,\,y_2+v,\,y_3-u-v\}.
+\]
+For $|H|\ge3$ choose $u$ avoiding equality at the first position,
+then $v$ avoiding at most two values. For $|H|=2$ we need $h$
+in every $y_i+H$ since any two positions can vary independently.
+Summing gives $3h\in 2h+H$, so $h\in H$ and $2h=0$. Then
+$y_i\in H$ for all $i$. Taking $u=-y_1,v=-y_2$ makes all three
+entries zero, a contradiction. Thus again $2S=0$ and $4B_i=0$.
+\end{proof}
+
+\pg
+\section{The period bound}\label{period}
+
+By Lemma~\ref{stablebound} it remains to consider a multiple profile
+with an unstable projection as in Section~\ref{unstable}. Put
+\[
+ D_i=D\cap V_i\quad(i=1,2),\qquad Q=D/(D_1+D_2).
+\]
+Projection identifies $Q$ with each $P_i/D_i$. Thus $D$ consists
+of the pairs with the same image in $Q$. Membership of $y$ in
+$D_0$ says that this image is killed by two. Consequently
+$|2Q|=[D:D_0]=2$, and
+\[
+ Q\simeq\Z/4\oplus(\Z/2)^j .
+\]
+The characters $f,g,c$ descend to $Q$, with $c$ detecting the
+parity on the cyclic factor of order four. In particular $j\ge1$.
+Since $4P_i\subset D_i$ and pure source tags are killed by two,
+$8P_i\subset L$ for $i=1,2$. The target has period dividing four.
+
+\op{Detecting eight} On $D_0$ put $h(y)=t(sy)-t(y)$. This
+vanishes on $D_1+D_2$ and so factors through $Q[2]$. If $f(y)=1$
+then $t'(y)$ differs from both signs of $t(y)$, hence is
+$\pm t(sy)$. As $2t(y)=r_0f(y)$, this gives $h(y)=a$ or $b$.
+Since that coset generates $D_0$, for $r_0\ne0$ there is a
+binary functional $\ell$ on $Q[2]$ with
+\begin{equation}\label{ell}
+                h=af+r_0\ell .
+\end{equation}
+For $r_0=0$ simply $h=af$.
+
+For $y=(x,z)\in D$, $h(2y)=t(-4x,0)=t(0,4z)$ since $4t=0$.
+Thus the period is eight exactly when $r_0\ne0$ and $\ell$
+is nonzero on $2Q$. In this case the two source periods are
+eight and the target period is four, since $2t$ has rank two.
+This proves uniqueness of the unstable projection at period eight,
+since an unstable projection has a target of period dividing four.
+At period four we impose no such restriction.
+Periods one and two can
+never yield a multiple profile, since every sign preserves $L$.
+
+\pg
+\section{The exceptional pair}\label{eight}
+
+Here is the model $\core F$. In two source planes put $x=(i,j)$,
+$z=(k,l)$ and take
+\[
+ D=\{(x,z):i=k\bmod2,\ j=l\bmod4\}.
+\]
+In a third plane, take the two target tags modulo four to be
+\begin{align}
+ t(x,z)&=\big(i+(j-l)/2,\ k+l+(j-l)/2\big), \notag\\
+ t'(x,z)&=t(x,z)+(2i,0).                         \label{F}
+\end{align}
+Each displayed graph has index $8\cdot16=128$ in $\Z^6$ and
+projects onto each plane. To send a vector of one lattice to
+the other apply the signs in this table.
+\[
+\begin{array}{ccccc}
+\toprule
+ i\bmod2& j\bmod4&x&z&\text{target}\\
+\midrule
+0&\text{any}&+&+&+\\
+1&1,3&+&+&-\\
+1&0&-&+&+\\
+1&2&-&+&-\\
+\bottomrule
+\end{array}
+\]
+Indeed, for $i,j$ odd the doubled tag is $(2,0)$. For $j$ even
+the source change shifts $t$ by $(-2i-j,-j)$. Substitution
+proves the table, and its conditions survive the switch.
+It is thus an involution preserving every block length. A constant
+sign preserving $D$ can only change $t$ to $\pm t$, and neither
+works. The period is eight, as is seen by taking $j=4$ with
+all other source coordinates zero.
+
+\op{Recovering the model} In the general case of period eight,
+$2G_0$ has binary dimension two, so
+$G_0\simeq(\Z/4)^2\oplus(\Z/2)^k$. Choose a generator $w$ of
+the high cyclic factor of $Q$, meaning its image has order four.
+We have $f(2w)=0,\ell(2w)=1$. Choose $p\in Q[2]$ with
+$f(p)=1$ and adjust it by $2w$ to make $\ell(p)=0$.
+Then adjust $w$ by $p$ to make $f(w)=0$. Complete by a basis
+of $\ker f\cap\ker\ell$ inside $Q[2]$. Call its elements $q$.
+
+\pg
+\section{Removing the other coordinates at period eight}\label{split8}
+
+Choose bases of the two projected source lattices mapping to
+$p,w$, the $q$'s, and zero on all extra coordinates. We will also
+use such bases on the target.
+
+\op{Why these choices lift} For a free lattice mapping onto
+$(\Z/4)^a\oplus(\Z/2)^b$ first put the kernel in Smith form.
+Every automorphism of the quotient lifts on the indicated
+coordinates. In the two diagonal blocks the reductions modulo
+two are invertible, since the off-diagonal block from order
+two to order four is even. Eliminate the lower block by adding
+high coordinates to low ones and the upper by adding twice low
+coordinates to high ones. The resulting diagonal blocks are
+reduced using row additions, interchanges and signs, since all
+units modulo four are signs. All operations lift integrally.
+
+Write $Y_v$ for the joint lift using the unit vector on each
+source for a chosen generator $v$. The doubles of $t(Y_p)$
+and $t(Y_w)$ are $r_0$ and $b$. These are independent. Hence
+these tags can be prescribed as $(1,1)$ and $(0,1)$ on the two
+order-four factors, with zero binary components. Indeed their
+high coordinates form an invertible matrix modulo four and
+their binary components can be removed by adding high to low.
+Now $a=(2,0)$ and $b=(0,2)$.
+
+The pure first-source vectors $2p,4w$ in these coordinates have
+tags $a,r_0$ by~\eqref{ell}. On the second side the corresponding
+tags are $b,r_0$, by adding the two pure vectors. These data give
+exactly~\eqref{F}. The tag of $Y_q$ is killed by two and the
+pure doubles of $q$ have tag zero, by~\eqref{tags} and~\eqref{ell}.
+An unglued source coordinate also has tag killed by two.
+
+On either side the tags of $2p,4w$ span $2G_0$. Add multiples
+of these pure vectors to the extra source basis vectors to clear
+the components in $2G_0$ of the remaining tags. These shears
+preserve their images in $Q$ and preserve the zero tags of pure
+doubles. What remains off the six distinguished coordinates is
+a subgroup defined modulo two, projecting onto each remaining
+block. The change $af$ vanishes there. This proves the asserted
+splitting for period eight.
+
+\pg
+\section{A flag and a space of linear maps}\label{flag}
+
+From now through Section~\ref{lift} assume $4P\subset L$.
+We need no stability assumption. All vector spaces in the flag
+calculation are over $\F$, the field with two elements. Put
+\[
+ E=P/2P=\bigoplus_i E_i,\qquad
+ A=(L+2P)/2P,\qquad
+ H=\{x\bmod2P:2x\in L\},\qquad U=E/H .
+\]
+The flag $A\subset H$ is common to the profile. Indeed signs
+preserve the parity of each vector and fix each even vector
+modulo four. Choose a lift in $L$ of each vector in a basis
+of $A$. The lattice modulo four is generated by those lifts and
+$2H$. Conversely any lifts work, since doubling them lands in
+$2H$. Each lift can change by twice an arbitrary element modulo
+$H$. The differences of two lift systems thus give exactly the
+maps $T:A\to U$. At a sum, carries arising from the low bits
+are the same on the two sides.
+
+Let $\pi_i:A\to E_i$ be projection and $\beta_i:E_i\to U$ be the
+quotient map restricted to the indicated summand. Set
+\[
+ T_i=\beta_i\pi_i,\quad R_i=\im T_i=\im\beta_i,\quad
+ \cS=\Span(T_1,T_2).
+\]
+Each $\pi_i$ is onto. We have $\sum T_i=0$ and $\sum R_i=U$.
+A sign change on block $i$ changes the lift at $x$ by twice
+$T_i x$ modulo $2H$. Consequently the sign classes in this
+profile are parametrized, after choosing the first lattice, by
+\begin{equation}\label{ref}
+ \opref(\cS)/\cS,\qquad
+ \opref(\cS)=\{T\in\Hom(A,U):Tx\in\cS x\text{ for every }x\}.
+\end{equation}
+Indeed at each low residue $x$ the available high residues are
+translated by $\cS x$. The number of signs giving any one
+translation is a fixed kernel size. Thus the pointwise condition
+is both necessary and sufficient for~\eqref{balance}. Constant
+signs translate by the pencil $\cS$ itself.
+
+We call $T$ satisfying this condition a \emph{selector}. Every
+selector kills $K=\bigcap_i\ker T_i$. We can therefore pass to
+the effective domain $D=A/K$, using the letter $D$ afresh.
+A pencil of dimension at most one has no extra selector, by the
+two-subgroup argument.
+
+\pg
+\section{Five binary pencils}\label{operators}
+
+The difference $\dim\opref(\cS)-\dim\cS$ is called the reflexivity
+defect~\cite{BK}. The following binary classification is the
+special case we need of de Seguins Pazzis~\cite[Theorem 6.1
+and Lemma 6.2]{dSP}. We include a derivation for readers who
+want to check the lattice argument from its definitions.
+
+A pencil is reduced when its common kernel is zero and its images
+span the target. For a reduced binary pencil of dimension two,
+write $d=\dim D$, $u=\dim U$. Choose generators $B,C$ and
+write them as lists of images of the ordered domain basis. Letters
+$e,a,b$ appearing as independent output vectors denote distinct
+basis elements, using only those needed. The three ranks refer
+to $B,C,B+C$.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{cccccc}
+\toprule
+Row & $(d,u)$ & Ranks & $B$ & $C$ & Defect\\
+\midrule
+$\core A$ & $(2,2)$ & $1,2,2$ & $(e,0)$ & $(b,e)$ & 1\\
+$\core B$ & $(2,2)$ & $2,2,2$ & $(e,b)$ & $(b,e+b)$ & 2\\
+$\core C$ & $(2,3)$ & $2,2,2$ & $(e,e+a)$ & $(b,e)$ & 1\\
+$\core D$ & $(3,2)$ & $2,2,2$ & \multicolumn{2}{c}{transposes in row $\core C$} & 1\\
+$\core E$ & $(3,3)$ & $2,3,3$ & $(e,e+a,0)$ & $(b,e,e+a)$ & 1\\
+\bottomrule
+\end{tabular}
+\caption{All positive defects, up to the two bases and the choice
+of generators. The ordinary ranks in the middle column do not
+determine the row without the two dimensions.}\label{pencil}
+\end{table}
+
+\begin{prop}\label{binarythm}
+Table~\ref{pencil} is complete, with exactly the indicated defects.
+\end{prop}
+
+\op{A rank-one selector} Let $T$ be a selector outside the pencil.
+The four kernels of $T+J$ for $J\in\cS$ cover $D$.
+If each had codimension at least two, their sizes could sum to
+at most $|D|$, yet they all contain zero. Thus we can add a
+pencil member to write $T=ef$ with $e\ne0$ and a nonzero linear
+functional $f$. Neither dimension is one. In target dimension
+one the selector vanishes on the common kernel and is therefore
+in the pencil. In domain dimension one just evaluate on a basis.
+
+\pg
+\section{Why the dimensions stop at three}\label{smallproof}
+
+In the affine half $f=1$, the three solution sets $Jx=e$ for
+nonzero $J\in\cS$ cover the half. None can fill it, since this
+half spans and that would give $J=T$. Each is empty or an affine
+subspace there, so one covers exactly half. Call that map $B$.
+Write $W=\ker f\cap\ker B$. The two halves are $y+W,z+W$, with
+\[
+ By=e,\qquad Bz=e+a,\qquad a\ne0 .
+\]
+On $z+W$ either $C$ or $B+C$ must take the value $e$.
+Thus
+\[
+ C(z+W)\subset\{e,a\},\qquad C(W)\subset\langle e+a\rangle .
+\]
+As $C$ is injective on $W$, this gives $\dim W\le1$.
+Together $y,z,W$ span $D$, and all images are in
+$\langle e,a,Cy\rangle$. Hence $d,u\le3$.
+
+If $a=e$ we have $W=0$, $Cz=e$ and $Cy=b$ independent of
+$e$, giving row $\core A$. Otherwise take $Cz=e$ by possibly
+adding $B$ to $C$. If $u=3$ we must have $Cy=b$ independent of
+$e,a$. When $W=\langle w\rangle$ we have $Cw=e+a$. These give
+rows $\core C,\core E$.
+
+\op{Transposition} The selector test is exactly
+\[
+   \lambda(Tx)=0 \quad\text{whenever}\quad
+   \lambda(Jx)=0\text{ for all }J\in\cS
+\]
+for all $x$ and all linear functionals $\lambda$. It is invariant
+under transposition, exchanging domain and target dimensions and
+preserving the defect. This supplies row $\core D$.
+
+\op{The remaining square} In dimension two by two, two rank-one
+members with distinct kernels and images give the diagonal pencil,
+of zero defect by evaluation on basis vectors. A shared kernel or
+image would violate reduction. With just one singular nonzero member
+normalize an invertible one to the identity. The singular member
+has trace zero since its sum with the identity is invertible.
+It is nonzero square-zero, giving $\core A$. If all three are
+invertible, the second generator after normalization has minimal
+polynomial $X^2+X+1$, giving $\core B$.
+
+\pg
+\section{Defects and the lattice consequences}\label{defects}
+
+In row $\core A$ only the nonzero vector killed by $B$ imposes
+a condition on $T$. Its image must be in a prescribed line.
+Three dimensions remain. Row $\core B$ has no conditions, leaving
+four dimensions.
+
+In row $\core C$ evaluation of the pencil at each of the three
+nonzero vectors has two-dimensional image. The resulting three
+equations on a selector are independent. A dependence would require
+the three nonzero annihilating functionals of the evaluation
+planes to be equal, whereas those planes differ. Thus the dimension
+is $6-3=3$. Row $\core D$ follows by transposition.
+
+In row $\core E$ use the basis $y,z,w$ just found. Add a pencil
+element to arrange $Ty=0$. Then
+\[
+ Tw\in\langle e+a\rangle,\qquad
+ T(y+w)\in\langle e,b+e+a\rangle ,
+\]
+so $Tw=0$. Similarly $Tz\in\langle e,a\rangle$ and
+$T(y+z)\in\langle a,b+e\rangle$ imply $Tz\in\langle a\rangle$.
+There is at most one dimension left. The selector $ef$ with
+$f(y)=f(z)=1$, $f(w)=0$ is in fact available outside the pencil.
+This proves Proposition~\ref{binarythm}.
+
+\op{An example of the quotient} In row $\core B$ every binary
+linear map of the plane is a selector. Of the 16 such maps
+only four are constant sign changes. This explains why the
+multiplicity in the opening example is four even though the
+effective group of signs also has order four. These two fours
+measure different things.
+
+\op{First consequences} By Sections~\ref{stable}--\ref{period}, the unstable
+case and~\eqref{ref}, the only multiplicities are one, two and four. In a quartet all three
+maps have rank two, so all blocks must have dimension at least
+two. In the example~\eqref{opening} all three projections are
+$\Z^2$ and we have four sign classes, proving completeness.
+No input with two singleton blocks has a multiple profile.
+
+The terminology in Table~\ref{pencil} agrees with the cited
+classification as follows. Case (i) of~\cite[Theorem 6.1]{dSP}
+gives $\core A$ and $\core B$, distinguished by the existence
+of a singular nonzero member. Cases (iv), (ii), (iii) give
+$\core C,\core D,\core E$ respectively. Our task now is to pass
+from this field calculation to all integral lifts. The same
+binary pencil can give inequivalent profiles.
+
+\pg
+\section{Two bits of information in each block}\label{bits}
+
+Retain $A,H,E_i,U,\pi_i,\beta_i,K,D$ from Section~\ref{flag}.
+Regard each $T_i$ on $D$. Write
+\[
+ r_i=\dim R_i,\quad W_i=\pi_i K,\quad
+ C_i=\ker\beta_i/W_i,\quad Z_i=A\cap E_i .
+\]
+Here $Z_i=K\cap E_i$ since $A$ is contained in $H$.
+The first invariant is $c_i=\dim C_i$. Projection induces a
+surjection $D\to E_i/W_i$ of rank $r_i+c_i$. In particular
+\[
+                0\le c_i\le d-r_i .
+\]
+
+\op{An obstruction to a pure lift} Take $z\in Z_i$ and lift it
+to a point of $L$. Its components in the other blocks are even.
+Halve these components, take their parities and map the result
+to $U/R_i$ by the sum of the corresponding $\beta$'s. This is
+a well-defined linear map
+\[
+           \lambda_i:Z_i\longrightarrow U/R_i .
+\]
+Two lifts differ by twice a vector with parity in $H$, so the
+difference of the projected images belongs to $R_i$. Linearity
+follows by adding lifts. The map is the same for the whole
+profile, since selectors vanish on $K$. It vanishes at $z$
+exactly when there is a lift supported entirely on block $i$.
+For the reverse implication, complete the unwanted halved
+components to a vector of $H$ and subtract its double, then
+remove multiples of four. Put
+\[
+                b_i=\rk\lambda_i,\qquad 0\le b_i\le u-r_i .
+\]
+
+In Table~\ref{pencil} every upper bound here is zero or one.
+Thus each of $c_i,b_i$ is a bit. The construction in Section~\ref{models}
+realizes all permitted choices independently. The small model
+has block sizes
+\[
+                              r_i+c_i+b_i .
+\]
+The notation distinguishes an extra parity coordinate, measured
+by $c_i$, from a pure parity with an obstruction to lifting,
+measured by $b_i$. Even when they give the same block sizes,
+they need not give the same profile.
+
+\pg
+\section{Putting the parity image into coordinates}\label{parity}
+
+Choose a section of $A\to D$. Choose coordinates
+\[
+             E_i=R_i\oplus C_i\oplus W_i
+\]
+in which $\beta_i$ projects onto the first factor and includes
+it in $U$. A vector of $K$ has only $W_i$ components and these
+represent $K$ as a subspace of $\bigoplus W_i$ with surjective
+projections. In the chosen section a vector $x$ of $D$ projects
+to
+\[
+                       (T_i x,S_i x,v_i x)
+\]
+for some linear maps $S_i,v_i$. If $c_i=1$, then $S_i$ is
+nonzero on the kernel line of $T_i$ by surjectivity. This
+determines $S_i$ up to adding a map through $T_i$, which is
+a shear from $R_i$ to $C_i$.
+
+\op{Killing $v_i$ simultaneously} A shear to $W_i$ from the
+first two factors will suffice if $v_i$ vanishes on
+$\ker(T_i,S_i)$. The nonzero such kernels are independent
+lines in $D$. In rows $\core A,\core E$ there is at most one
+line. In rows $\core B,\core C$ there are none. In row $\core D$
+the three kernels are the annihilators of the three image planes
+of the maps in $\core C$. In the coordinates $e,a,b$ these
+annihilators are generated by $b^*,a^*,e^*+b^*$, which are
+independent.
+
+For the generator of each remaining line assigned to $i$, choose
+an element of $K$ with the required $W_i$ component, possible
+by surjectivity. Add those elements to the section on the selected
+independent generators and extend linearly. This kills the required
+restrictions, so the three shears clear $v_i$.
+
+These binary changes of bases all lift by elementary operations.
+The even part $2H$ modulo four is now described by addition to
+$U$ on the $R_i$ components alone. It remains to determine the
+possible high parts of the chosen generators of $A$.
+The difference between two choices is linear on $A$, even though
+the high bits themselves can have carries.
+
+\pg
+\section{Normalizing the lifts}\label{lift}
+
+For any binary matrices $M_i$ the block changes $I+2M_i$ modulo
+four lift to integral bases by the argument of Section~\ref{split8}.
+They translate the high parts, modulo $H$, by
+\[
+          \sum_i \beta_i M_i\pi_i\ \in\Hom(A,U).
+\]
+We can prescribe their effects on the chosen copy of $D$ and
+on $K$ independently, using the splitting of Section~\ref{parity}.
+
+\op{On $D$} Every map to $U$ occurs. In rows $\core A,\core E$ one
+invertible $T_i$ suffices. In $\core B,\core C$ all $T_i$ are
+injective and their images span $U$. In $\core D$ all $R_i=U$
+and the joint map to the three blocks is injective.
+
+\op{On $K$} The possible maps are sums of maps through $W_i$
+with values in $R_i$. They are exactly those sending $Z_i$ into
+$R_i$ for each $i$. Necessity is immediate by support. In
+$\core B,\core D$ sufficiency follows by joint injectivity.
+In $\core A,\core E$, order the blocks with $R_1$ the only
+proper image. Use block one to prescribe the desired values
+on $Z_1$. The rest vanishes there, so factors through the last
+two blocks, which both have full image. In row $\core C$ use
+independence of the three normals to arrange that $R_i$ omits
+coordinate $i$. That coordinate of the desired map vanishes
+on $Z_i$, hence is supplied by the other two blocks. Consequently,
+once the $\lambda_i$ agree the difference of the lift maps on
+$K$ can always be removed.
+
+\op{Separating the pure lines} For each $b_i=1$ choose
+$p_i\in Z_i$ with $\lambda_i(p_i)\ne0$. Identify the target
+line with $\F$ and extend $\lambda_i$ to a functional on $W_i$.
+Split off the line of $p_i$ using this functional. Because $p_i$
+is pure we can subtract its coordinate independently in $K$.
+The remaining space $K'$ projects onto each complementary
+$W_i'$.
+
+Choose low representatives of a basis of $K'$ supported there,
+choosing a basis containing its pure parts. The criterion just
+proved lets us use zero high tags on $K'$ and on $D$. On each
+$p_i$ take a lift with tag any fixed $l_i\in U\setminus R_i$.
+These choices give precisely the required restrictions modulo
+$R_i$ on the pure subspaces. All nontrivial lift data now lie
+on the small model. All other members use the same $K'$ and
+change only by selectors on $D$.
+
+\pg
+\section{Constructing the 18 models}\label{models}
+
+Choose a row of Table~\ref{pencil}. Set $T_1=B,T_2=C,T_3=B+C$.
+Choose the allowed bits. In block $i$ take coordinates on $R_i$,
+then $c_i$ more coordinates, then $b_i$ more. In this construction
+$H$ is the kernel of the sum of the first parts in $U$.
+Construct a lattice as follows.
+\begin{enumerate}
+\item Include $4P$ and the doubles of lifts of a basis of $H$.
+\item For each basis vector $x$ of $D$ include the ordinary
+zero-one representative of $(T_i x,S_i x,0)_i$, in the chosen
+bases. If $c_i=1$, use any $S_i$ taking value one on the nonzero
+kernel vector of $T_i$.
+\item For each $b_i=1$, include the corresponding unit vector
+plus twice an integral vector with image $l_i\in U\setminus R_i$
+under the sum map.
+\item For the other members change the lifts in step 2 by twice
+representatives of a selector, taking one selector for each class
+in~\eqref{ref}.
+\end{enumerate}
+These generators give exactly the stated flag. Surjectivity
+modulo two implies full projections since the periods divide four.
+The index in $P$ is $2^{n+u-d-\sum b_i}$ by counting residues.
+For row $\core F$ use~\eqref{F} instead.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{cllrr}
+\toprule
+Row & Basic ranks & Choices & Labelled & Up to permutation\\
+\midrule
+$\core A$ & $1,2,2$ & two bits on the first block &12&4\\
+$\core B$ & $2,2,2$ & none &1&1\\
+$\core C$ & $2,2,2$ & any $b_i$ &8&4\\
+$\core D$ & $2,2,2$ & any $c_i$ &8&4\\
+$\core E$ & $2,3,3$ & two bits on the first block &12&4\\
+$\core F$ & $2,2,2$ & position of the target &3&1\\
+\midrule
+ & &Total&44&18\\
+\bottomrule
+\end{tabular}
+\caption{The small models. In rows $\core A,\core E$ the first
+block here means the one with smaller map rank. A set bit adds
+one coordinate. The largest model has sizes $(4,3,3)$.}\label{small}
+\end{table}
+
+\pg
+\section{The binary factor and uniqueness}\label{binary}
+
+A binary factor is the inverse image of a subspace
+$V'\subset\bigoplus W_i'$ modulo two on the extra coordinates,
+projecting onto each $W_i'$. It contributes no new choices to
+the fibre. Indeed all signs preserve its membership. In any
+competitor, for each extra vector belonging to the factor,
+counts on sign orbits with small component zero force the same
+pure inclusion. Signs at extra component zero recover the small
+profile. A vector with extra component outside the factor has
+zero count. This also proves directly that adjoining the factor
+works at period eight.
+
+Up to separate bases this subspace is described by the triple
+of kernels $J_i$ of its projections on $V'$ up to common change
+of basis. Their intersection is zero. We give the needed instance
+of the three-subspace decomposition~\cite{Brenner,LW}.
+\begin{enumerate}
+\item A line in $J_j\cap J_k$ splits off a bit on block $i$
+alone. Project onto it by a functional zero on $J_i$.
+\item A vector of $J_i$ outside $J_j+J_k$ splits off a common
+bit on $j,k$ using a functional zero on that sum.
+\item A vector outside the sum of the three kernels splits
+off a common bit on all three blocks.
+\end{enumerate}
+In each case take the functional to be one on the chosen generator.
+The rank-one projection preserves all kernels, so induces the
+claimed splitting on the quotient coordinates. When these steps
+stop the kernels have pairwise zero intersections. Each pair
+sums to the space. Viewing the third as the graph of an isomorphism
+between the first two yields copies of the plane of triples
+summing to zero. This makes eight summands in all.
+
+The first seven multiplicities are the dimensions of $J_j\cap J_k$,
+of $J_i/(J_i\cap(J_j+J_k))$, and the codimension of the total sum.
+Dimension then gives the last multiplicity. These data are
+additive. Apply them to the \emph{total} parity image and subtract
+the contribution of the small model. The binary remainder is
+therefore intrinsic, also in period eight.
+
+\pg
+\section{Relabelling and counting}\label{count}
+
+For period four the effective pencil and the three pairs of bits
+are intrinsic with labels fixed. At period eight the marked target
+is the unique block of period four, and the small model is unique.
+All interchanges of blocks allowed by these data are realized.
+In rows $\core A,\core E$, normalize the two invertible members
+as $I,I+N$ with $N$ one nilpotent Jordan block. Indeed the
+singular member after normalization has rank one less than full
+and is nilpotent by the displayed matrices. Exchanging the
+invertible members is possible because $(I+N)^{-1}N$ is similar
+to $N$.
+
+In row $\core B$, identify both planes with the field of order
+four. Multiplication by a nonzero element and field conjugation
+permute the three nonzero multipliers in all possible ways.
+In row $\core C$ use the three independent normals as coordinates.
+Each output coordinate occurs as the same functional in two maps
+and vanishes in the third. By direct inspection these are the
+three distinct nonzero functionals on the domain plane. This
+allows every permutation and transposition gives row $\core D$.
+The two sources in $\core F$ can be exchanged by its uniqueness
+with target fixed. The normalizations of the lifts already proved
+ensure these statements extend to the integral models.
+Thus $\core B,\core C,\core D$ allow all six permutations of
+the pencil members, and $\core A,\core E$ allow two before
+the bits are specified. This completes the classification in Theorem~\ref{class}.
+
+\op{Generating function} For fixed labels let $x_i$ record
+dimension in block $i$, and $m=x_1x_2x_3$. Write
+\[
+ \Delta=\prod_{i=1}^3(1-x_i)
+         \prod_{i<j}(1-x_ix_j)(1-m)^2 .
+\]
+The series for multiple types is
+\[
+ \frac{m^2\big(4+2\prod_i(1+x_i)\big)+
+ \sum_i(1+x_i)^2\big(x_i\prod_{j\ne i}x_j^2+
+                   x_i^2\prod_{j\ne i}x_j^3\big)}
+      {\Delta}.
+\]
+The quartet series is $m^2/\Delta$. Indeed the eight geometric
+factors come from the binary summands and the numerator is
+Table~\ref{small}. For unlabelled counts act simultaneously on
+the small model and the eight multiplicities. In particular
+three planes give 14 pairs and one quartet with labels fixed,
+or six pairs and one quartet up to permutation.
+
+\pg
+\section{A common subgroup of index two}\label{neighbour}
+
+Fix one lattice. In period four, changing the lift by a selector
+$T$ gives intersection index $2^{\rk T}$, by comparing the two
+lifts on each parity. The four sign choices in a pair correspond
+to the four selectors in the other coset of $\cS$. In rows
+$\core A,\core C,\core E$ take $T=ef$ as in
+Section~\ref{smallproof}, with $f(y)=f(z)=1$ and $f(w)=0$
+where present. In row $\core D$ transpose the calculation for
+$\core C$. The respective ranks follow by taking the spans of
+at most three columns.
+\[
+\begin{array}{crrrr}
+\toprule
+ &T&T+B&T+C&T+B+C\\
+\midrule
+ \core A &1&1&1&1\\
+ \core C &1&1&1&2\\
+ \core D &1&1&1&2\\
+ \core E &1&1&2&2\\
+\bottomrule
+\end{array}
+\]
+
+In $\core B$ identify domain and range with the field of four
+elements. For any nonzero binary functional $f$ on this plane
+take the four maps $af$, one per field element $a$. No nonzero
+difference belongs to the multiplier pencil, as it has rank one.
+The common kernel of the differences is $\ker f$. Each other
+class thus has ranks $1,1,1,2$ in some order, since the three
+choices of $f$ exhaust its rank-one maps.
+Conversely the common index-two condition requires the three
+nonzero shifts to vanish on one line. Each such line determines
+the whole set of four maps, including which one belongs to each
+class. This gives exactly three choices. The sum of the four
+lattices modulo their common intersection is a binary three-space.
+The four nonzero cosets are precisely the four points of an
+affine plane missing the origin.
+
+In $\core F$ the two orientations over the original projection
+give index two by~\eqref{tags}. Over the other projection $sD$
+index two would require agreement on all of $D_0$. At $2Y_w$
+the source change shifts the tag by $r_0\ne0$, whereas the
+partner shift and the target sign each act trivially on the tag
+there. Neither works. A binary factor is fixed under every sign
+and changes none of these indices. This proves the placement
+counts in Theorem~\ref{place}.
+
+\pg
+\section{What duality does to a model}\label{dual}
+
+Use the ordinary coordinate pairing. Poisson summation carries
+a joint identity to one on the duals, with the blocks inverted.
+Block signs commute with duality. The new projection and pure
+lattice are $N_i^*$ and $P_i^*$, respectively. The first assertion
+uses extension of an integral functional from the primitive
+subgroup $N_i$ of $L$. The second follows by testing against
+the projection. Thus periods are preserved.
+
+For each small model of period four the quotient on block $i$ is
+\[
+        P_i/N_i=(\Z/4)^{r_i}\oplus\F^{c_i+b_i}.
+\]
+Indeed every nonzero pure low parity is obstructed from having
+a pure lift, and $2H$ gives exactly the pure doubles in the
+last coordinates. Pair this quotient with its dual modulo four,
+multiplying the binary terms by two. In the original lattice
+the order-four coordinates have low parts $T_i x$ for $x\in D$,
+the $c_i$ parts are $S_i x$ and the $b_i$ parts are arbitrary.
+The high parts on the order-four coordinates can vary by the
+kernel of addition to $U$.
+
+Pairing with this kernel forces the dual low parts to be
+$\iota_i^*z$, where $\iota_i:R_i\to U$ is inclusion and
+$z\in U^*$. Pairing with each pure lift then fixes its dual
+$b_i$ coordinate to $z(l_i)$. All dual $c_i$ coordinates are
+free. To see this, the remaining pairings with lifts of $x$
+are even, and after halving they are linear in $x$, since doubles
+and changes of lift by $2H$ pair to zero. They can be cleared
+by the dual high parts via the surjection
+$\sum T_i^*:\bigoplus R_i^*\to D^*$.
+
+The dual effective maps are therefore $T_i^*:U^*\to D^*$.
+An old $b_i$ yields a new $c_i$ since $z(l_i)$ is nonzero on
+the kernel line of $\iota_i^*$. An old $c_i$ yields a new $b_i$
+since its dual pure parity has tag $S_i$, nonzero on $\ker T_i$.
+Thus $\core A,\core E$ exchange their two bits and
+$\core C,\core D$ interchange. Rows $\core B,\core F$ stay
+fixed by uniqueness. Thus on the 18 models there are six
+fixed points and six transpositions. Among binary summands the singleton and
+pair bits are self-dual after normalization. The three-way bit
+is dual to the sum-zero plane. This finishes Theorem~\ref{place}.
+
+\pg
+\section{From a family to one metric}\label{generic}
+
+We turn to Theorem~\ref{individual}. Here an arbitrary
+rank-$n$ competitor may use any real positive Gram matrix.
+We first give a criterion for placing it in our coordinates.
+
+\begin{lemma}[Recovering a joint list]\label{square}
+Let $L$ be a full rational lattice in the block coordinates.
+Suppose that on an abstract rank-$n$ competitor the vectors can
+be matched bijectively to those of $L$ so that all the entries
+of the matched $F$ are homogeneous quadratic polynomials in
+the competitor's integer coordinates. Then the competitor can
+be placed linearly in the block coordinates with precisely
+those matrices $F$. The placing map is invertible.
+\end{lemma}
+\begin{proof}
+Clear a common denominator in the lattice coordinates, multiplying
+the matrices by its square. Each diagonal polynomial $q$ takes
+integer-square values. Choose $x$ with $q(x)=a^2>0$, $a>0$.
+For an arbitrary integer vector $y$ the expansion
+\[
+ \sqrt{q(tx+y)}=at+\ell(y)+O(1/t)
+ \qquad (t\to+\infty)
+\]
+has a fixed linear functional $\ell$, given by the polar
+pairing with $x$ divided by $a$. For positive integers $t$ the
+left side is integral. Hence $\ell(y)$ is integral and the
+error vanishes eventually. Squaring gives $q(y)=\ell(y)^2$.
+Use a separate $\ell_i$ for each coordinate.
+
+Within a block $q_{ij}^2=q_{ii}q_{jj}$ as polynomials by
+evaluation at all integer vectors. Hence $q_{ij}=\pm\ell_i\ell_j$.
+The signs agree on triangles in the sense that their product
+is positive, since $q_{ij}q_{jk}=q_{ik}q_{jj}$.
+Change the signs of the linear forms using one reference
+coordinate per block. The resulting linear map, after restoring
+the denominator, gives all the prescribed $F$.
+
+The map is rational and no nonzero integer vector can map to
+zero. Indeed the zero value of $F$ occurs just once and homogeneity
+already accounts for the origin. Thus the map is invertible.
+\end{proof}
+
+\pg
+\section{Three coefficients suffice}\label{threecoeff}
+
+One immediate application uses a positive $G$ with all independent
+upper triangular block entries linearly independent over $\QQ$.
+A matching at that metric identifies each length with a unique
+rational matrix $F$. On the competitor these entries are quadratic
+by polarization. Indeed a Gram matrix is recovered from lengths
+at the basis vectors and their pairwise sums. Expanding those
+lengths in the given independent numbers therefore recovers all
+coefficient polynomials. Divide mixed coefficients by two.
+Lemma~\ref{square} now gives a placement. Any isometry between
+placements preserves each $F$ by the same independence, so is
+a block sign.
+
+\op{A smaller prescription} Number the coordinates consecutively
+within each block and use distinct diagonal entries $d_i=4+i$,
+$1\le i\le n$, in a diagonal matrix $D_0$. Let $N$ have ones
+between consecutive coordinates in each block, symmetrically,
+and zeros elsewhere. Use the positive metric
+\[
+                  I+\sqrt2\,D_0+\sqrt3\,N.
+\]
+Strict diagonal dominance gives positivity. We will see that
+the same conclusion holds. Write $G(t,s,u)=tI+sD_0+uN$.
+As above, rational independence and polarization on a competitor
+give an associated family $J(t,s,u)$ of Gram matrices linear
+in the parameters. The original bijection now matches all
+lengths throughout the family. On an open parameter ball about
+$(1,\sqrt2,\sqrt3)$ both families are positive.
+
+\op{Inversion} At each parameter the covolumes are equal by
+the theta series. Poisson summation gives equality of lengths
+of $L^*$ with metric $G^{-1}$ and of the coordinate dual of the
+competitor with Gram $J^{-1}$. Here $L^*$ denotes the ordinary
+coordinate dual, and all length functions are rational functions
+of the parameters. Choose one point of the ball outside the
+zero sets of all nonidentical differences between functions in
+the two countable lists. A matching there now matches functions
+identically on the ball. This gives a single bijection for the
+whole inverse family, including at points of higher multiplicity.
+
+The key is that the inverses span the full space of block
+forms. This assertion only concerns linear span. The set of
+inverses itself has at most three parameters.
+
+\pg
+\section{Why inversion sees all mixed entries}\label{spaninv}
+
+Suppose a symmetric block matrix $W$ has zero trace pairing
+with every inverse just considered. By rational identity we
+may set $s=1$ and expand $(tI+D_0+uN)^{-1}$ about $u=0$.
+For $i,j$ in a block at distance $k=j-i\ge0$, the first
+nonzero term in position $i,j$ is
+\[
+              \frac{(-u)^k}{\prod_{h=i}^{j}(t+d_h)}.
+\]
+Indeed each factor of $N$ takes one step and the shortest
+path is unique. At order zero the distinct poles force the
+diagonal of $W$ to vanish. Induct on distance $k$.
+Only entries at distance $k$ can now contribute at order $k$.
+Take the least starting index of a remaining nonzero entry.
+Its pole $-d_i$ occurs in no later interval. Its coefficient
+cannot vanish. This contradiction proves the span assertion.
+
+Linear combinations of the matched dual lengths therefore give
+the entries of every matched $F$ as quadratic polynomials in
+the dual competitor's coordinates. Lemma~\ref{square} applies to
+the duals. The placed dual competitor has Gram $G(t,s,u)^{-1}$
+throughout the ball, by matching on a spanning lattice and
+polarizing. Dualize back. The primal
+competitor is now placed with the original metric and has
+joint equality for \emph{all} block forms, by Poisson summation
+applied to the full dual profile.
+
+\op{Isometries} In either prescription all placements are
+rational, since they have the same projections as $L$.
+A fixed isometry of two placements at the three-coefficient
+metric preserves $I,D_0,N$ separately by rational independence.
+It preserves $I$ and commutes with $D_0$, so is a diagonal sign.
+Preservation of $N$ forces the sign to be constant on each block.
+This proves the assertion on ordinary spectra with three
+coefficients, including the automorphism statement by
+Section~\ref{example}.
+
+It is essential here that any competitor is matched to the
+given lattice. We do not assume simultaneous block coordinates
+at the outset. Nor does a single arbitrary numerical evaluation
+of the metric suffice for this independence argument.
+
+\pg
+\section{A finite integral prescription}\label{finite}
+
+We give a second proof for a different single metric, using an
+explicit finite input. This argument works for any partition
+into coordinate blocks, provided
+\[
+           r\Z^n\subset L\subset\Z^n,\qquad r=4\text{ or }8.
+\]
+Projection onto every coordinate block is no longer required.
+For the number $s$ of positions in the upper triangles of the
+blocks put
+\begin{equation}\label{cut}
+ R=r^2\max(4,n/4+2),\quad b=64nR,\quad M=b^s,
+ \qquad H=(R+\tfrac12)M .
+\end{equation}
+Place $1,b,\ldots,b^{s-1}$ in those positions without repetitions,
+reflect symmetrically and use zeros elsewhere to obtain $E$.
+Set $G=MI+E$.
+
+\begin{prop}\label{finiteprop}
+Any real competitor of the same rank with exactly the same
+lengths with multiplicity through $H$ can be placed between
+$r\Z^n$ and $\Z^n$ with metric $G$ and the full given profile.
+All isometries of such placements are block signs.
+\end{prop}
+
+\op{Numerical separation} Put $\epsilon=2/(b-1)$.
+The sum of absolute entries of $G/M-I$ is less than $\epsilon$.
+In particular $(1-\epsilon)MI\le G\le(1+\epsilon)MI$.
+Since $R$ is integral and $\epsilon(R+1)<1/2$, an integer vector
+satisfies $G[x]\le H$ exactly for $|x|^2\le R$, where $|\,\cdot\,|$
+is Euclidean norm.
+
+If an integral symmetric block matrix $A$ has entries bounded
+in absolute value by $9R$ and $\tr(GA)=0$, then $A=0$.
+Reduce successively modulo $b$, using $18R<b$ for twice a
+mixed entry. Therefore each length through $H$ determines its
+matrix $F$ uniquely among the short integral vectors, with all
+entries of absolute value at most $R$. In what follows we
+assign this matrix also to a competitor vector of the same length.
+At this stage that assignment is only a label.
+
+\pg
+\section{Finding a common coordinate frame}\label{frame}
+
+In the competitor take $h_i$ with squared length $r^2G_{ii}$.
+These lengths are distinct since the diagonal digits are
+different. For $i\ne j$, the sums and differences cost at most
+$4r^2 M(1+\epsilon)\le H$. By the parallelogram identity,
+the labels of $h_i+h_j$ and $h_i-h_j$ add to
+\[
+                         2r^2(F(e_i)+F(e_j)).
+\]
+Indeed the trace pairing gives this identity and the entries
+of the difference are bounded by $2R+2r^2$. On coordinates
+$i,j$ the diagonal equation reads $X^2+Y^2=2r^2$, which forces
+$|X|=|Y|=r$ by repeated division by four. On other coordinates
+both are zero. Consequently
+\[
+ \langle h_i,h_j\rangle =
+ \begin{cases}
+    0&\text{in different blocks},\\
+    \pm r^2 G_{ij}&\text{in the same block}.
+ \end{cases}
+\]
+
+For three different indices in a single block consider
+$h_i+h_j+h_k$. Its cost is at most $(3+\epsilon)r^2 M$
+using the total entry bound for $G/M-I$. Its label must
+equal the matrix prescribed by the three diagonal and three
+signed mixed terms of its length, again by digit separation.
+That label has rank one on the triple, forcing the product of
+the three signs to be positive. Thus in each block, by signing
+the individual $h_i$ relative to one of them, we obtain the
+Gram matrix $r^2 G$. This argument also works directly on a
+pair, and a singleton requires no change. Place $h_i=r e_i$.
+
+\op{Removing cosets} Both lattices now contain the frame
+$r\Z^n$. Remove the common frame itself and then matched whole
+cosets with identical length lists. We will justify the match
+at each step. Each coset of the frame has a vector in the
+box of coordinate half-width $r/2$, of cost at most
+$(1+\epsilon)Mnr^2/4<H$. Thus the process runs out of
+cosets on both sides together. If any remain, pick a shortest
+remaining $v$ on the competitor side and $w$ on the integer
+side. They have the same length and are shortest in their
+respective cosets.
+
+\pg
+\section{Lifting only the short shifts}\label{shifts}
+
+For $x=v,w$ minimality under unit frame shifts gives the first
+bound below. Since $x$ is shortest in its coset, $(1-\epsilon)M|x|^2\le G[x]$
+is at most the cost $(1+\epsilon)Mnr^2/4$ of its box vector, giving the second.
+\[
+ |(Gx)_i|\le rG_{ii}/2,\qquad
+ |x|^2\le (1+\epsilon)nr^2/(4(1-\epsilon))<R .
+\]
+The entry bound on $G/M-I$ now gives
+$|w_i|\le r/2+\epsilon(r/2+\sqrt R)<r/2+1$. Hence
+$|w_i|\le r/2$ by integrality.
+
+Sample $v+rz$ at $z=0,\pm e_i$ and at one corner
+$z=\pm e_i\pm e_j$ for each pair in the same block.
+For the corner choose each sign so that its contribution to
+the linear term against $v$ is nonpositive. A single shift adds
+at most $2r^2M(1+\epsilon)$ by minimality. The chosen corner
+adds at most that much as well. All these vectors cost at most
+$(1+\epsilon)RM<H$ and are in a remaining coset.
+
+Write $A_z$ for the assigned matrix. Then $A_0=F(w)$ and
+\begin{align}
+ L_i&=A_{e_i}-A_0-r^2 F(e_i),\notag\\
+ A_z&=A_0+\sum_i z_i L_i+r^2 F(z).                \label{shift}
+\end{align}
+The second equation holds after taking trace against $G$,
+since the sampled lengths are quadratic in $z$. The difference
+has integral entries bounded by $2R+2(2R+r^2)+r^2<9R$.
+Thus digit separation gives the matrix equality.
+
+\op{Diagonals} For opposite shifts in direction $i$, the diagonal
+entries at $j$ are integral squares $X^2,Y^2$ with
+\[
+                X^2+Y^2=2(w_j^2+r^2{\bf1}_{i=j}).
+\]
+For $a=|w_j|\le r/2$ and $t=r{\bf1}_{i=j}$ the nonnegative
+root pair is $\{|a-t|,a+t\}$ with one possible alternative.
+At $r=8,\ t=8,\ a=1$ one also has $\{3,11\}$.
+This tiny list follows by trying $0\le X\le Y\le2r$ for
+$0\le a\le r/2$ and $t=0,r$. At $t=0$ the only solution is $X=Y=a$
+since $a\le4$. This fails at $a=5$, as $50=1+49$.
+Thus $L_i$ has zero diagonal
+away from $i$. The possible exception on the diagonal must
+still be excluded.
+
+\pg
+\section{Recovering the signs}\label{recover}
+
+Put $d_i=(L_i)_{ii}/(2r)$. Then $|d_i|=|w_i|$ except that
+the alternative would change $1$ to $7/2$. Comparing traces
+for $v$ and $v+r e_i$ gives
+\[
+ 2r|v_i-d_i|
+ \le\epsilon(3R+2r\sqrt R)\le4R\epsilon<1/(4n).
+\]
+Indeed $\tr(G L_i)=2r(Gv)_i$, every entry of $L_i$ is bounded
+by $3R$ and $\tr L_i=2rd_i$. Since $|d_i|\le r/2$, summing
+$|v_i-d_i|\,|v_i+d_i|$ gives a difference of Euclidean
+squares less than $1/4$. Those of $v,w$ differ by at most
+$2R\epsilon<1/4$. Each exceptional choice increases the square
+by $45/4$. Hence none occurs.
+
+For opposite shifts in direction $i$, entries with both indices
+different from $i$ stay fixed. Indeed their magnitudes stay
+fixed by the diagonal calculation and their average is the
+original entry. In the block of $i$ we may therefore sign the
+two representing vectors to agree with $w$ away from $i$.
+If there is a nonzero entry there, the corresponding mixed entry
+shows that the two $i$th coordinates sum to $2w_i$.
+Their squares sum to $2(w_i^2+r^2)$, so they are $w_i\pm s_i r$
+for some $s_i=\pm1$, in the order of the shifts. When the other
+entries vanish, choose signs giving this formula using the
+recovered diagonal. Thus $d_i=s_i w_i$ and
+$(L_i)_{ij}=rs_i w_j$ for $j\ne i$ in the block.
+
+For a chosen corner of $i,j$ the rank-one condition gives
+\[
+ |w_iw_j+rs_iw_j z_i+rs_jw_i z_j+r^2 z_i z_j|
+   = |(w_i+s_i r z_i)(w_j+s_j r z_j)|.
+\]
+If $s_i\ne s_j$ the sum of the first three terms must vanish.
+This is impossible when just one of $w_i,w_j$ is nonzero.
+When both are nonzero, the exponent of two dividing $w_iw_j$
+is strictly smaller than that for either other term since
+$0<|w_i|,|w_j|<r$ and $r$ is a power of two. Thus one sign
+works on every nonzero block, and all terms on a zero block
+are already determined.
+
+\pg
+\section{What a finite list certifies}\label{concrete}
+
+Write $\gamma$ for the block sign just recovered.
+The matrices $L_i$ are exactly the linear terms of
+$F(\gamma w+rz)$ in the shifts. Comparison of the lengths
+at zero and the unit shifts gives $G(v-\gamma w)=0$.
+Thus $v=\gamma w$. This matches their whole cosets by a
+block sign, justifying removal and iteration. The resulting
+bijection preserves $F$ on every vector, proving joint equality.
+
+Any isometry between placements must carry $r e_i$ to
+$\pm r e_i$ since its short label is unique. Nonzero mixed
+entries in each block force a constant sign there. This proves
+Proposition~\ref{finiteprop}.
+
+To apply it, one can take any model including its binary part in
+its original projected bases. Here the integral application of
+Theorem~\ref{individual} uses the period bound of
+Section~\ref{period}, whereas Proposition~\ref{finiteprop} takes
+the inclusions as hypotheses. To reduce the number of cosets
+send a basis of each $N_i$ to $r$ times the standard basis. This sends $P$ into
+$\Z^n$, since $rP_i\subset N_i$. This common coordinate change
+commutes with all signs and preserves the classification.
+In particular all members are integral in the metric~\eqref{cut}.
+Theorem~\ref{individual} follows.
+
+\op{Counting the needed entries} For each coset $a+r\Z^n$
+in the resulting lattice multiply the polynomials
+\[
+           \prod_{i=1}^n\left(
+             \sum_{\substack{j\equiv a_i\bmod r\\ j^2\le R}}
+                         X^{j^2}\right)
+                         \pmod{X^{R+1}} .
+\]
+Sum the coefficients for all cosets. The answer $N$ counts the
+zero vector and $N-1$ positive entries through $H$. The $N$th
+\emph{positive} entry is the first above $H$. Including it
+ensures that no extra point has been missed through the bound.
+
+This length bound is intended to work in every rank. In one
+carefully chosen metric for~\eqref{opening}, the separate note
+\emph{Four flat six-tori from 81 eigenvalues}~\cite{comp}
+classifies the four intervals left by the first 77 observations.
+The 81st singles out their four isospectral midpoints. On the
+intervals, 99 entries determine volume and 173 the full spectrum.
+
+\pg
+\section{Examples for every small model}\label{table}
+
+In the following names the two digits of $\core A,\core E$ give
+$c_i,b_i$ in that order on the block of smaller map rank.
+The digit of $\core C$ or $\core D$ counts its added coordinates,
+placed on the first blocks. The index is in the original $P$.
+Cosets are counted after changing to the pure bases of
+Section~\ref{concrete}. The last column uses~\eqref{cut}, including
+one positive entry beyond the cutoff.
+\begin{center}\small
+\begin{tabular}{ccrrrrrr}
+\toprule
+Model & Blocks & $r$ & Index & Classes & Cosets & $R$ & $N$\\
+\midrule
+ $\core{A00}$ & $(1,2,2)$ & 4&32&2&32&64&5629\\
+ $\core{A01}$ & $(2,2,2)$ & 4&32&2&64&64&21849\\
+ $\core{A10}$ & $(2,2,2)$ & 4&64&2&32&64&10531\\
+ $\core{A11}$ & $(3,2,2)$ & 4&64&2&64&64&40107\\
+ $\core{B}$ & $(2,2,2)$ & 4&64&4&64&64&23157\\
+ $\core{C0}$ & $(2,2,2)$ & 4&128&2&32&64&11669\\
+ $\core{C1}$ & $(3,2,2)$ & 4&128&2&64&64&41389\\
+ $\core{C2}$ & $(3,3,2)$ & 4&128&2&128&64&141337\\
+ $\core{C3}$ & $(3,3,3)$ & 4&128&2&256&68&601001\\
+ $\core{D0}$ & $(2,2,2)$ & 4&32&2&128&64&43033\\
+ $\core{D1}$ & $(3,2,2)$ & 4&64&2&128&64&81225\\
+ $\core{D2}$ & $(3,3,2)$ & 4&128&2&128&64&140391\\
+ $\core{D3}$ & $(3,3,3)$ & 4&256&2&128&68&285469\\
+ $\core{E00}$ & $(2,3,3)$ & 4&256&2&256&64&279727\\
+ $\core{E01}$ & $(3,3,3)$ & 4&256&2&512&68&1178251\\
+ $\core{E10}$ & $(3,3,3)$ & 4&512&2&256&68&596777\\
+ $\core{E11}$ & $(4,3,3)$ & 4&512&2&512&72&2500677\\
+ $\core{F}$ & $(2,2,2)$ & 8&128&2&128&256&45381\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \texttt{models.py} gives the original bases and
+\texttt{spectra.py} produces these numbers by polynomial multiplication.
+The digit order in the latter is block by block, top row of the
+upper triangle first, and left to right within each row.
+For $\core B$ and $\core F$, \texttt{examples.json} supplies
+all normalized bases, metrics and member Grams.
+
+A second program, \texttt{lengths.py}, lists the lengths directly
+for those two cases. It finds 9,319 and 19,069 distinct positive
+values below the cutoff respectively. In both cases it also finds
+the first length beyond the cutoff by increasing the Euclidean
+square bound by eight. Each Euclidean level through that range
+is entirely below the next by the same norm estimate. In
+particular the examples give explicit finite tests even for the
+exceptional pair of period eight.
+
+\pg
+\section{Checking and using the classification}\label{test}
+
+\op{A first check} Run \texttt{python -I -B models.py B} from
+the directory of this article. It prints four bases. For each
+basis, form its residues modulo four. Sum the indicators of
+their sign images, retaining multiplicities. The results agree
+although no sign sends one residue group to another.
+\texttt{spectra.py} performs the same test for all 18 models.
+\texttt{duality.py} checks dual bases and sign choices for the
+common index-two intersection. \texttt{census.py} counts types
+from the small models and binary factors.
+
+\op{Two independent finite comparisons} The program
+\texttt{operators.py} lists the reduced pencils with both dimensions
+two or three. It computes the selector quotient by evaluating
+every admissible choice of columns. In table order, the five
+positive-defect orbits have sizes
+\[
+                    9,\quad2,\quad168,\quad168,\quad3528 .
+\]
+The program \texttt{planes.py} instead enumerates all projected
+subgroups modulo four for three planes by the flags $A\subset H$.
+It compares the high parts on every low residue with the actual
+sign actions. There are 11,458 flags and 630,784 subgroups,
+accounting for 163,216 profiles in fixed coordinates. Of the
+subgroups, 44,352 belong to multiple profiles. These give
+5,400 pairs and 72 quartets after taking signs. The 990 flags
+supporting such profiles form five orbits under binary changes
+of bases and permutations. One splits further according to
+existence of a nonzero pure parity lift. This gives the six
+period-four types in three planes. The seventh has period eight.
+
+\op{Limits} The count in fixed coordinates concerns subgroups of
+a particular finite module. The counts of types allow basis changes.
+The ordinary spectral counts refer to the specified metrics.
+Specializing can introduce extra isometries. In~\eqref{opening}
+negating $t$ toggles $c$, negating $v$ toggles $d$, and negating
+$y$ toggles both. Indeed $t\equiv y$ and $z\equiv x$ modulo two.
+As soon as any two block forms are diagonal in the displayed
+coordinates, all four members are isometric. The four sign classes
+still describe their behaviour over the full family.
+
+For complete commands and sample outputs see \texttt{VERIFY.md}.
+The programs require only the Python standard library. The
+companion's search from an unlabelled list is separate from
+these classification checks.
+
+\pg
+\linespread{1.10}\selectfont
+\section{Provenance and reading guide}
+
+For the geometric example alone, Sections~\ref{start}
+and~\ref{example} give the length identity, and the companion
+gives all competitors at one explicit metric. For the family
+classification, the projection argument in Sections
+\ref{projection}--\ref{split8} and the lift argument in Sections
+\ref{flag}--\ref{count} can be read separately after the period
+bound. For the passage from families to individual spectra,
+Sections~\ref{generic}--\ref{spaninv} and Sections
+\ref{finite}--\ref{concrete} are alternative proofs for two
+different choices of metric.
+
+The binary operator classification and the three-subspace
+decomposition used here have earlier sources. We use them to
+determine the integral lattice placements, including the two
+kinds of additional coordinates and the period-eight case.
+The short-list argument is specific to the displayed congruences
+and the metric in the companion. The two papers do not require
+the reader to accept any earlier computational classifications
+of low-dimensional lattices.
+
+\op{Assistance and status} The author, bigjokker, used AI
+assistants including OpenAI Codex, Claude, Opus, L-Fable,
+Fable522 and Grok for research, proof development, programming,
+writing and internal checks. This edition has no independent
+human referee report.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{NRR}
+E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bull. Amer. Math. Soc. 60 (2023), 39--83. \doi{10.1090/bull/1770}.
+\bibitem{MRR}
+G. M{\aa}rdby, J. Rowlett and F. Rydell.
+\emph{Three's company in six dimensions: irreducible, isospectral,
+non-isometric flat tori}. Proc. Amer. Math. Soc. 154 (2026),
+2257--2266. \doi{10.1090/proc/17579}.
+\bibitem{flat}
+bigjokker. \emph{Four isospectral flat tori in dimension five and
+eight in dimension six}. Research preprint (2026).
+\doi{10.5281/zenodo.25618718}.
+\bibitem{BK}
+J. Bra\v ci\v c and B. Kuzma.
+\emph{Reflexivity defect of spaces of linear operators}.
+Linear Algebra Appl. 430 (2009), 344--359.
+\doi{10.1016/j.laa.2008.07.024}.
+\bibitem{dSP}
+C. de Seguins Pazzis.
+\emph{Range-compatible homomorphisms over fields with two elements}.
+\href{https://arxiv.org/abs/1407.4077}{arXiv:1407.4077} (2014),
+pp.~52--53.
+\bibitem{Brenner}
+S. Brenner. \emph{Endomorphism algebras of vector spaces with
+distinguished sets of subspaces}. J. Algebra 6 (1967), 100--114,
+especially pp.~109--110.
+\bibitem{LW}
+J. Lorand and A. Weinstein.
+\emph{(Co)isotropic pairs in Poisson and presymplectic vector spaces}.
+SIGMA 11 (2015), 072, p.~9, note 6. \doi{10.3842/SIGMA.2015.072}.
+\bibitem{comp}
+bigjokker. \emph{Four flat six-tori from 81 eigenvalues}.
+Companion note in this archive, \texttt{eighty-one.pdf}.
+\end{thebibliography}
+\end{document}
