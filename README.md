@@ -1,5 +1,7 @@
 # Three free blocks in the spectra of flat tori
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25656249.svg)](https://doi.org/10.5281/zenodo.25656249)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Read the article](paper.pdf) · [Four flat six-tori from 81 eigenvalues](eighty-one.pdf) · [Verification](VERIFY.md) · [Sources and scope](SOURCES.md) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
